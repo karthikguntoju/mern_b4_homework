@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC Next Generation eTicketing System</title>
+    <link rel="icon" href="https://www.irctc.co.in/nget/assets/images/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body{margin:0;font-family:'Inter',sans-serif;background-color:#f0f2f5;color:#333;line-height:1.6;display:flex;flex-direction:column;min-height:100vh;}
+        .header{background-color:#4CAF50;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 2px rgba(0,0,0,0.2);}
+        .header .logo img{height:45px;}
+        .header-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:15px;}
+        .header-nav ul li a{color:#fff;text-decoration:none;font-size:15px;padding:5px 8px;border-radius:3px;background-color:rgba(0,0,0,0.1);transition:background-color 0.2s;}
+        .header-nav ul li a:hover{background-color:rgba(0,0,0,0.3);}
+        .main-container{flex-grow:1;padding:15px;max-width:1000px;margin:15px auto;background-color:#fff;border-radius:5px;box-shadow:0 1px 3px rgba(0,0,0,0.1);}
+        h1{font-size:26px;color:#3F51B5;margin-bottom:20px;text-align:center;}
+        .search-form{background-color:#E8F5E9;border:1px solid #C8E6C9;padding:15px;border-radius:6px;margin-bottom:25px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-around;align-items:flex-end;}
+        .form-group{display:flex;flex-direction:column;min-width:150px;flex:1;}
+        .form-group label{font-size:13px;color:#666;margin-bottom:3px;font-weight:bold;}
+        .form-group input,.form-group select{padding:8px;border:1px solid #A5D6A7;border-radius:4px;font-size:14px;width:100%;box-sizing:border-box;}
+        .form-group input:focus,.form-group select:focus{outline:none;border-color:#4CAF50;box-shadow:0 0 0 1px rgba(76,175,80,0.5);}
+        .search-button{background-color:#FF5722;color:#fff;padding:10px 20px;border:none;border-radius:4px;font-size:15px;font-weight:bold;cursor:pointer;transition:background-color 0.2s;align-self:flex-end;}
+        .search-button:hover{background-color:#E64A19;}
+        .results-section h2{font-size:22px;color:#3F51B5;margin-bottom:15px;text-align:center;}
+        .train-card{background-color:#F8F8F8;border:1px solid #E0E0E0;border-radius:6px;padding:12px 15px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 5px rgba(0,0,0,0.05);}
+        .train-card-header{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:16px;color:#3F51B5;}
+        .train-card-details{display:flex;justify-content:space-between;font-size:13px;color:#666;}
+        .train-card-details div span{font-weight:bold;color:#444;}
+        .train-classes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+        .train-class-item{background-color:#CFD8DC;padding:6px 10px;border-radius:4px;font-size:12px;font-weight:bold;color:#555;cursor:pointer;transition:background-color 0.2s;}
+        .train-class-item:hover{background-color:#B0BEC5;}
+        .train-class-item.available{background-color:#81C784;color:#2E7D32;}
+        .train-class-item.waiting-list{background-color:#FFB74D;color:#EF6C00;}
+        .footer{background-color:#607D8B;color:#fff;padding:10px 15px;text-align:center;font-size:12px;margin-top:auto;box-shadow:0 -1px 2px rgba(0,0,0,0.1);}
+        .footer p{margin:0;}
+        .footer a{color:#fff;text-decoration:none;margin:0 3px;}
+        .footer a:hover{text-decoration:underline;}
+        @media (max-width: 768px){
+            .header{flex-direction:column;padding:10px;}
+            .header-nav ul{margin-top:8px;flex-wrap:wrap;justify-content:center;}
+            .main-container{margin:10px;padding:10px;}
+            .search-form{flex-direction:column;align-items:stretch;}
+            .form-group{min-width:unset;width:100%;}
+            .search-button{width:100%;margin-top:10px;}
+            .train-card-header{flex-direction:column;align-items:flex-start;gap:4px;}
+            .train-card-details{flex-direction:column;gap:4px;}
+            .train-classes{justify-content:center;}
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="https://www.irctc.co.in/nget/assets/images/logo.png" alt="IRCTC Logo">
+        </div>
+        <nav class="header-nav">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Login</a></li>
+                <li><a href="#">Register</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <h1>Book Train Tickets</h1>
+
+        <div class="search-form">
+            <div class="form-group">
+                <label for="from-station">From Station:</label>
+                <input type="text" id="from-station" placeholder="e.g., SECUNDERABAD JN">
+            </div>
+            <div class="form-group">
+                <label for="to-station">To Station:</label>
+                <input type="text" id="to-station" placeholder="e.g., NEW DELHI">
+            </div>
+            <div class="form-group">
+                <label for="journey-date">Journey Date:</label>
+                <input type="date" id="journey-date" value="2025-08-07">
+            </div>
+            <div class="form-group">
+                <label for="all-classes">All Classes:</label>
+                <select id="all-classes">
+                    <option value="ALL">All Classes</option>
+                    <option value="1A">AC First Class (1A)</option>
+                    <option value="2A">AC 2 Tier (2A)</option>
+                    <option value="3A">AC 3 Tier (3A)</option>
+                    <option value="SL">Sleeper (SL)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="general-quota">Quota:</label>
+                <select id="general-quota">
+                    <option value="GN">GENERAL</option>
+                    <option value="LD">LADIES</option>
+                    <option value="PT">PREMIUM TATKAL</option>
+                    <option value="CK">TATKAL</option>
+                </select>
+            </div>
+            <button class="search-button">Search Trains</button>
+        </div>
+
+        <div class="results-section">
+            <h2>Available Trains</h2>
+
+            <div class="train-card">
+                <div class="train-card-header">
+                    <span>12723 - Telangana Express</span>
+                    <span>Runs on: Daily</span>
+                </div>
+                <div class="train-card-details">
+                    <div>From: <span>SECUNDERABAD JN (SC)</span></div>
+                    <div>To: <span>NEW DELHI (NDLS)</span></div>
+                    <div>Departs: <span>06:00</span></div>
+                    <div>Arrives: <span>08:00 (+1 Day)</span></div>
+                    <div>Travel Time: <span>26h 00m</span></div>
+                </div>
+                <div class="train-classes">
+                    <div class="train-class-item available">1A - Available (2)</div>
+                    <div class="train-class-item available">2A - Available (15)</div>
+                    <div class="train-class-item waiting-list">3A - WL (5)</div>
+                    <div class="train-class-item available">SL - Available (120)</div>
+                </div>
+            </div>
+
+            <div class="train-card">
+                <div class="train-card-header">
+                    <span>12437 - Rajdhani Express</span>
+                    <span>Runs on: Mon, Wed, Thu, Sat</span>
+                </div>
+                <div class="train-card-details">
+                    <div>From: <span>SECUNDERABAD JN (SC)</span></div>
+                    <div>To: <span>HAZRAT NIZAMUDDIN (NZM)</span></div>
+                    <div>Departs: <span>12:00</span></div>
+                    <div>Arrives: <span>10:00 (+1 Day)</span></div>
+                    <div>Travel Time: <span>22h 00m</span></div>
+                </div>
+                <div class="train-classes">
+                    <div class="train-class-item available">1A - Available (5)</div>
+                    <div class="train-class-item available">2A - Available (25)</div>
+                    <div class="train-class-item available">3A - Available (50)</div>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 25px; color: #888; font-style: italic;">
+                *Just some example train stuff, not real-time or anything!
+            </p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Indian Railways. All Rights Reserved. (Probably)</p>
+        <p>
+            <a href="#">Privacy</a> |
+            <a href="#">Terms</a> |
+            <a href="#">Refunds</a>
+        </p>
+    </footer>
+</body>
+</html>

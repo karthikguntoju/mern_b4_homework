@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook - Log In or Sign Up</title>
+    <link rel="icon" href="https://static.xx.fbcdn.net/rsrc.php/yb/r/hBNJ1JtB0y4.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #1c1e21;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            max-width: 980px;
+            width: 100%;
+            gap: 40px;
+        }
+
+        .left-section {
+            text-align: left;
+            padding-right: 32px;
+            flex-basis: 500px;
+            margin-bottom: 100px;
+        }
+
+        .left-section img {
+            height: 106px;
+            margin: -28px;
+        }
+
+        .left-section h2 {
+            font-size: 28px;
+            font-weight: normal;
+            line-height: 32px;
+            width: 500px;
+            color: #1c1e21;
+        }
+
+        .right-section {
+            width: 396px;
+            box-sizing: border-box;
+        }
+
+        .login-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .1), 0 8px 16px rgba(0, 0, 0, .1);
+            padding: 15px 0 20px;
+            text-align: center;
+        }
+
+        .login-card input[type="text"],
+        .login-card input[type="password"] {
+            width: calc(100% - 32px);
+            padding: 14px 16px;
+            margin-bottom: 15px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            font-size: 17px;
+            box-sizing: border-box;
+        }
+
+        .login-card input[type="text"]:focus,
+        .login-card input[type="password"]:focus {
+            outline: none;
+            border-color: #1877f2;
+            box-shadow: 0 0 0 2px #e7f3ff;
+        }
+
+        .login-card button {
+            width: calc(100% - 32px);
+            padding: 14px 16px;
+            background-color: #1877f2;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .login-card button:hover {
+            background-color: #166fe5;
+        }
+
+        .login-card .forgot-password {
+            display: block;
+            margin-top: 16px;
+            color: #1877f2;
+            font-size: 14px;
+            text-decoration: none;
+            transition: text-decoration 0.2s;
+        }
+
+        .login-card .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .login-card .divider {
+            border-bottom: 1px solid #dadde1;
+            margin: 20px 16px;
+        }
+
+        .login-card .create-account {
+            padding: 14px 16px;
+            background-color: #42b72a;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-decoration: none;
+            display: inline-block;}
+        .login-card .create-account:hover {
+            background-color: #36a420;}
+        .create-page-link {
+            font-size: 14px;
+            margin-top: 28px;
+            color: #1c1e21;}
+        .create-page-link a {
+            font-weight: bold;
+            color: #1c1e21;
+            text-decoration: none;}
+        .create-page-link a:hover {
+            text-decoration: underline;}
+        .footer {
+            background-color: #fff;
+            padding: 20px 0;
+            font-size: 12px;
+            color: #737373;
+            border-top: 1px solid #dddfe2;
+            margin-top: auto;}
+        .footer-content {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 20px;
+            box-sizing: border-box;}
+
+        .language-list, .other-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;}
+
+        .language-list li, .other-links li {
+            margin-right: 10px;}
+
+        .language-list li a, .other-links li a {
+            text-decoration: none;
+            color: #737373;}
+
+        .language-list li a:hover, .other-links li a:hover {
+            text-decoration: underline;}
+
+        .language-list li:first-child a {
+            color: #000;
+            font-weight: bold;}
+
+        .language-list li.add-language button {
+            background: none;
+            border: 1px solid #ccd0d5;
+            border-radius: 2px;
+            color: #737373;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 0 8px;
+            height: 18px;
+            line-height: 18px;
+            transition: background-color 0.2s;}
+
+        .language-list li.add-language button:hover {
+            background-color: #f0f2f5;}
+
+        .copyright {
+            margin-top: 20px;
+        }
+
+        @media (max-width: 960px) {
+            .content-wrapper {
+                flex-direction: column;
+                gap: 20px;
+                padding: 0 20px;}
+
+            .left-section {
+                text-align: center;
+                padding-right: 0;
+                margin-bottom: 0;
+                flex-basis: auto;}
+
+            .left-section img {
+                margin: 0 auto;
+                height: 80px;}
+
+            .left-section h2 {
+                width: auto;
+                font-size: 20px;
+                line-height: 24px;
+                padding: 0 20px;}
+
+            .right-section {
+                width: 100%;
+                max-width: 396px;}
+
+            .login-card {
+                padding: 10px 0 15px;}
+
+            .login-card input[type="text"],
+            .login-card input[type="password"],
+            .login-card button,
+            .login-card .create-account {
+                width: calc(100% - 20px);
+                margin-left: 10px;
+                margin-right: 10px;}
+
+            .login-card .divider {
+                margin: 15px 10px;}
+
+            .create-page-link {
+                margin-top: 20px;
+                font-size: 12px;}
+
+            .footer-content {
+                padding: 0 10px;}
+
+            .language-list, .other-links {
+                justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content-wrapper">
+            <div class="left-section">
+                <img src="https://static.xx.fbcdn.net/rsrc.php/y1/r/4lCu2zih0ca.svg" alt="Facebook">
+                <h2>Connect with friends and the world around you on Facebook.</h2>
+            </div>
+            <div class="right-section">
+                <div class="login-card">
+                    <input type="text" placeholder="Email or phone number">
+                    <input type="password" placeholder="Password">
+                    <button type="submit">Log In</button>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                    <div class="divider"></div>
+                    <a href="#" class="create-account">Create new account</a>
+                </div>
+</body>
+</html>

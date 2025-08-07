@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Small - Wikipedia-like Page (Simplified)</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        .container {
+            width: 90%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid #eaecf0;
+            padding: 10px 0;
+            text-align: center;
+        }
+        header .logo {
+            height: 30px;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+        header h1 {
+            display: inline;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        nav {
+            margin-top: 10px;
+        }
+        nav a {
+            color: #0645ad;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .main-content {
+            display: flex;
+            flex-wrap: wrap; /* Allows wrapping on smaller screens */
+            padding: 20px 0;
+        }
+        .sidebar-left {
+            width: 200px;
+            padding-right: 20px;
+            border-right: 1px solid #eaecf0;
+            margin-right: 20px;
+        }
+        .sidebar-left h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .sidebar-left ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar-left ul li {
+            margin-bottom: 5px;
+        }
+        .sidebar-left ul li a {
+            color: #0645ad;
+            text-decoration: none;
+        }
+        .sidebar-left ul li a:hover {
+            text-decoration: underline;
+        }
+        article {
+            flex-grow: 1;
+            padding-left: 20px;
+        }
+        article h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        article h2 {
+            font-size: 22px;
+            border-bottom: 1px solid #a2a9b1;
+            padding-bottom: 5px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        article h3 {
+            font-size: 18px;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        article p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #333;
+        }
+        article ul {
+            list-style: disc;
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        article ul li {
+            margin-bottom: 5px;
+        }
+        article a {
+            color: #0645ad;
+            text-decoration: none;
+        }
+        article a:hover {
+            text-decoration: underline;
+        }
+        .info-box {
+            background-color: #eaf3ff;
+            border: 1px solid #a3d9ff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .category-box {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        footer {
+            background-color: #f0f0f0;
+            border-top: 1px solid #eaecf0;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 12px;
+            color: #555;
+            margin-top: 40px;
+        }
+        footer img {
+            height: 30px;
+            margin: 0 5px;
+            vertical-align: middle;
+        }
+        footer a {
+            color: #0645ad;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            .sidebar-left {
+                width: 100%;
+                border-right: none;
+                margin-right: 0;
+                padding-right: 0;
+                border-bottom: 1px solid #eaecf0;
+                padding-bottom: 15px;
+                margin-bottom: 15px;
+            }
+            article {
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/80/Wikipedia-logo-v2.svg/330px-Wikipedia-logo-v2.svg.png" alt="Wikipedia Logo" class="logo">
+            <h1>Wikipedia</h1>
+            <nav>
+                <a href="#">Donate</a>
+                <a href="#">Create account</a>
+                <a href="#">Log in</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container main-content">
+        <!-- Sidebar (Left) -->
+        <aside class="sidebar-left">
+            <div class="mb-6">
+                <h3>Contents <span>[<a href="#">hide</a>]</span></h3>
+                <ul>
+                    <li><a href="#top"><span>(Top)</span></a></li>
+                    <li><a href="#science-and-technology"><span>Science and technology</span></a></li>
+                    <li><a href="#arts-and-entertainment"><span>Arts and entertainment</span></a></li>
+                    <li><a href="#fictional-characters"><span>Fictional characters</span></a></li>
+                    <li><a href="#other-uses"><span>Other uses</span></a></li>
+                    <li><a href="#see-also"><span>See also</span></a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Article Content (Center) -->
+        <article>
+            <h1>Small</h1>
+            <p>From Wikipedia, the free encyclopedia</p>
+
+            <div class="info-box">
+                <p><strong>Small</strong> means of insignificant <a href="#">size</a>.</p>
+            </div>
+
+            <p><strong>Small</strong> may also refer to:</p>
+
+            <!-- Science and technology section -->
+            <h2 id="science-and-technology">Science and technology <span>[<a href="#">edit</a>]</span></h2>
+            <ul>
+                <li><a href="#">SMALL</a>, an ALGOL-like programming language</li>
+                <li><a href="#">Small (journal)</a>, a nano-science publication</li>
+                <li><a href="#">&lt;small&gt;</a>, an HTML element that defines smaller text</li>
+            </ul>
+
+            <!-- Arts and entertainment section -->
+            <h2 id="arts-and-entertainment">Arts and entertainment <span>[<a href="#">edit</a>]</span></h2>
+            <h3 id="fictional-characters">Fictional characters <span>[<a href="#">edit</a>]</span></h3>
+            <ul>
+                <li><a href="#">Small</a>, in the British children's show <a href="#">Big & Small</a></li>
+            </ul>
+
+            <!-- Other uses section -->
+            <h2 id="other-uses">Other uses <span>[<a href="#">edit</a>]</span></h2>
+            <ul>
+                <li><a href="#">Small (surname)</a></li>
+                <li>List of people known as the <a href="#">Small</a></li>
+                <li>"<a href="#">Small</a>", a song from the album <a href="#">The Cosmos Rocks</a> by Queen + Paul Rodgers</li>
+            </ul>
+
+            <!-- See also section -->
+            <h2 id="see-also">See also <span>[<a href="#">edit</a>]</span></h2>
+            <ul>
+                <li><a href="#">Small (disambiguation)</a></li>
+                <li><a href="#">Smalls (disambiguation)</a></li>
+            </ul>
+
+            <div class="info-box">
+                <p>This <a href="#">disambiguation</a> page lists articles associated with the title <strong>Small</strong>.<br>
+                If an <a href="#">internal link</a> led you here, you may wish to change the link to point directly to the intended article.</p>
+            </div>
+
+            <div class="category-box">
+                Category: <a href="#">Disambiguation pages</a>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>This page was last edited on 4 June 2025, at 19:23 (UTC).</p>
+            <p>Text is available under the <a href="#">Creative Commons Attribution-ShareAlike License</a>; additional terms may apply. By using this site, you agree to the <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>. Wikipedia® is a registered trademark of the <a href="#">Wikimedia Foundation, Inc.</a>, a non-profit organization.</p>
+            <nav>
+                <a href="#">Privacy policy</a> |
+                <a href="#">About Wikipedia</a> |
+                <a href="#">Disclaimers</a> |
+                <a href="#">Contact Wikipedia</a> |
+                <a href="#">Code of Conduct</a> |
+                <a href="#">Developers</a> |
+                <a href="#">Statistics</a> |
+                <a href="#">Cookie statement</a> |
+                <a href="#">Mobile view</a>
+            </nav>
+            <div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Wikimedia-logo.svg/80px-Wikimedia-logo.svg.png" alt="Wikimedia Logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Poweredby_Wikimedia_logo.svg/80px-Poweredby_Wikimedia_logo.svg.png" alt="Powered by Wikimedia">
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
